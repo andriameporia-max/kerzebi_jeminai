@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>სუფრა • SUPRA — ქართული გასტრონომიული კულტურა და რესტორანი</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Georgian:wght@300;400;500;600;700&family=Noto+Serif+Georgian:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-alt: #F2EAE0;
+      --wine: #6B1D2F;
+      --wine-dark: #4D1220;
+      --terracotta: #C2593F;
+      --gold: #B68D40;
+      --olive: #4A5D4E;
+      --text: #231B18;
+      --muted: #6C5E58;
+      --border: #E5DCD0;
+      --shadow: 0 12px 32px rgba(35, 27, 24, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Noto Sans Georgian', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Noto Serif Georgian', 'Cormorant Garamond', serif;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 246, 240, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--wine);
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--wine);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 4px 12px rgba(107, 29, 47, 0.25);
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: 19px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand-text span {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      font-size: 14px;
+      transition: color 0.2s;
+    }
+
+    nav a:hover { color: var(--wine); }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-switch {
+      display: flex;
+      background: var(--surface-alt);
+      padding: 3px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--wine);
+      color: #fff;
+    }
+
+    .cart-trigger {
+      background: var(--wine);
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .cart-trigger:hover { background: var(--wine-dark); }
+
+    .badge {
+      background: var(--gold);
+      color: #fff;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 1240px;
+      margin: 28px auto 56px;
+      padding: 0 24px;
+    }
+
+    .hero-card {
+      background: linear-gradient(120deg, rgba(44, 15, 22, 0.92), rgba(107, 29, 47, 0.85)),
+                  url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1600&q=80') center/cover;
+      border-radius: 24px;
+      padding: 72px 56px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(182, 141, 64, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      letter-spacing: 1px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(28px, 4.5vw, 48px);
+      line-height: 1.25;
+      max-width: 720px;
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      max-width: 600px;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 30px;
+    }
+
+    .hero-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn-primary, .btn-outline {
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--gold);
+      color: #fff;
+    }
+
+    .btn-primary:hover { background: #9E7832; }
+
+    .btn-outline {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.22); }
+
+    /* Section */
+    section {
+      max-width: 1240px;
+      margin: 0 auto 76px;
+      padding: 0 24px;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+
+    .section-subtitle {
+      color: var(--terracotta);
+      font-weight: 700;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(24px, 3.2vw, 34px);
+      color: var(--wine-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Regions */
+    .regions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 24px;
+    }
+
+    .region-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: transform 0.25s;
+    }
+
+    .region-card:hover { transform: translateY(-4px); }
+
+    .region-badge {
+      display: inline-block;
+      background: var(--surface-alt);
+      color: var(--wine);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .region-card h3 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .region-card p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .region-highlights {
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+      font-size: 13px;
+      color: var(--olive);
+      font-weight: 600;
+    }
+
+    /* Menu Filters & Grid */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--wine);
+      color: #fff;
+      border-color: var(--wine);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+      gap: 24px;
+    }
+
+    .dish-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow);
+    }
+
+    .dish-img {
+      height: 185px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+    }
+
+    .dish-region-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(35, 27, 24, 0.82);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .dish-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dish-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .dish-header h3 {
+      font-size: 18px;
+      line-height: 1.3;
+    }
+
+    .dish-price {
+      font-weight: 700;
+      color: var(--wine);
+      font-size: 17px;
+      white-space: nowrap;
+    }
+
+    .dish-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      flex: 1;
+    }
+
+    .dish-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-history {
+      flex: 1;
+      background: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-history:hover { background: #E6DBD0; }
+
+    .btn-add {
+      flex: 1.2;
+      background: var(--wine);
+      color: #fff;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-add:hover { background: var(--wine-dark); }
+
+    /* Reservation */
+    .booking-wrapper {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .booking-info h3 {
+      font-size: 26px;
+      color: var(--wine-dark);
+      margin-bottom: 12px;
+    }
+
+    .booking-info p {
+      color: var(--muted);
+      font-size: 14.5px;
+      margin-bottom: 20px;
+    }
+
+    .booking-perks {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .booking-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--wine);
+    }
+
+    .booking-success {
+      grid-column: 1 / -1;
+      background: #EBF5EE;
+      border: 1px solid #B7DEC2;
+      color: #215932;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      display: none;
+    }
+
+    /* Modal & Drawer */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 14, 12, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      z-index: 200;
+    }
+
+    .overlay.open { display: block; }
+
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--surface);
+      width: min(540px, 92vw);
+      border-radius: 20px;
+      padding: 32px;
+      z-index: 210;
+      display: none;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.25);
+    }
+
+    .modal.open { display: block; }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      background: var(--surface-alt);
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: min(400px, 92vw);
+      height: 100vh;
+      background: var(--surface);
+      z-index: 220;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.3s ease;
+      box-shadow: -12px 0 40px rgba(0,0,0,0.18);
+    }
+
+    .drawer.open { right: 0; }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      margin: 18px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      background: var(--bg);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    footer {
+      background: #231B18;
+      color: rgba(255,255,255,0.78);
+      padding: 40px 24px;
+      text-align: center;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 860px) {
+      nav { display: none; }
+      .hero-card { padding: 44px 26px; }
+      .booking-wrapper { grid-template-columns: 1fr; padding: 26px; }
+      .booking-form { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="nav-container">
+    <a href="#" class="brand">
+      <div class="brand-icon">ს</div>
+      <div class="brand-text">
+        <strong data-i18n="brandName">სუფრა • SUPRA</strong>
+        <span data-i18n="brandSub">ქართული გასტრონომიული კულტურა</span>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#regions" data-i18n="navRegions">რეგიონები და ისტორია</a>
+      <a href="#menu" data-i18n="navMenu">მენიუ და შეკვეთა</a>
+      <a href="#booking" data-i18n="navBooking">მაგიდის დაჯავშნა</a>
+    </nav>
+
+    <div class="nav-actions">
+      <div class="lang-switch">
+        <button class="lang-btn active" onclick="setLang('ka')" id="btn-ka">ქარ</button>
+        <button class="lang-btn" onclick="setLang('en')" id="btn-en">ENG</button>
+      </div>
+      <button class="cart-trigger" onclick="toggleCart()">
+        <span data-i18n="cartBtn">კალათა</span>
+        <span class="badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-card">
+    <span class="hero-tag" data-i18n="heroTag">ავთენტური რეცეპტები • ისტორია • რესტორანი</span>
+    <h1 data-i18n="heroTitle">ქართული სუფრის კულტურა — კახეთიდან სამეგრელომდე</h1>
+    <p data-i18n="heroDesc">აღმოაჩინე ქართული კერძების საუკუნოვანი ისტორია, რეგიონული საიდუმლოებები, შეუკვეთე ავთენტური კერძები ადგილზე მიტანით ან დაჯავშნე მაგიდა ჩვენს მარანში.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary" data-i18n="heroMenuBtn">მენიუს ნახვა და შეკვეთა</a>
+      <a href="#regions" class="btn-outline" data-i18n="heroHistBtn">რეგიონული ისტორია</a>
+    </div>
+  </div>
+</div>
+
+<section id="regions">
+  <div class="section-head">
+    <div class="section-subtitle" data-i18n="regSub">გასტრონომიული გიდი</div>
+    <h2 data-i18n="regTitle">რეგიონული სამზარეულოს წარმომავლობა</h2>
+    <p data-i18n="regDesc">საქართველოს თითოეული კუთხე უნიკალური კლიმატითა და კულინარიული ტრადიციებით გამოირჩევა.</p>
+  </div>
+
+  <div class="regions-grid" id="regions-container"></div>
+</section>
+
+<section id="menu">
+  <div class="section-head">
+    <div class="section-subtitle" data-i18n="menuSub">რესტორნის მენიუ</div>
+    <h2 data-i18n="menuTitle">ავთენტური კერძები, ისტორია და ფასები</h2>
+    <p data-i18n="menuDesc">აირჩიე სასურველი კერძი შეკვეთისთვის ან დააჭირე „ისტორიას“ მისი წარმომავლობის გასაცნობად.</p>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterMenu('all', this)" data-i18n="fAll">ყველა კერძი</button>
+    <button class="filter-btn" onclick="filterMenu('kakheti', this)" data-i18n="fKakheti">კახური</button>
+    <button class="filter-btn" onclick="filterMenu('samegrelo', this)" data-i18n="fSamegrelo">მეგრული</button>
+    <button class="filter-btn" onclick="filterMenu('imereti', this)" data-i18n="fImereti">იმერული</button>
+  </div>
+
+  <div class="menu-grid" id="menu-container"></div>
+</section>
+
+<section id="booking">
+  <div class="booking-wrapper">
+    <div class="booking-info">
+      <div class="section-subtitle" data-i18n="bookSub">სტუმართმოყვარეობა</div>
+      <h3 data-i18n="bookTitle">დაჯავშნე მაგიდა სუფრაზე</h3>
+      <p data-i18n="bookDesc">გვეწვიეთ ოჯახთან ან მეგობრებთან ერთად. აირჩიეთ სასურველი დარბაზი და დრო, ჩვენ კი ავთენტური ქართული გარემოთი დაგხვდებით.</p>
+      <ul class="booking-perks">
+        <li data-i18n="perk1">🍷 კახური ქვევრის ღვინის დეგუსტაცია</li>
+        <li data-i18n="perk2">🔥 ცოცხალი თონე და ღია სამზარეულო</li>
+        <li data-i18n="perk3">🌿 ღია ტერასა და ტრადიციული მარანი</li>
+      </ul>
+    </div>
+
+    <form class="booking-form" onsubmit="submitBooking(event)">
+      <div class="form-group">
+        <label data-i18n="lblName">სახელი და გვარი</label>
+        <input type="text" id="b-name" required placeholder="გიორგი ბერიძე" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="lblPhone">ტელეფონის ნომერი</label>
+        <input type="tel" id="b-phone" required placeholder="+995 5XX XX XX XX" />
+      </div>
+      <div class="form-group">
+        <label data-i18n="lblDate">თარიღი</label>
+        <input type="date" id="b-date" required />
+      </div>
+      <div class="form-group">
+        <label data-i18n="lblTime">დრო</label>
+        <input type="time" id="b-time" value="19:30" required />
+      </div>
+      <div class="form-group">
+        <label data-i18n="lblGuests">სტუმრების რაოდენობა</label>
+        <select id="b-guests">
+          <option value="2">2 სტუმარი / Guests</option>
+          <option value="4" selected>4 სტუმარი / Guests</option>
+          <option value="6">6 სტუმარი / Guests</option>
+          <option value="10">10+ სტუმარი / Guests</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label data-i18n="lblZone">სივრცე</label>
+        <select id="b-zone">
+          <option value="main" data-i18n="zoneMain">მთავარი დარბაზი</option>
+          <option value="marani" data-i18n="zoneMarani">კახური ქვევრის მარანი</option>
+          <option value="terrace" data-i18n="zoneTerrace">ტერასა</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <button type="submit" class="btn-primary" style="width:100%" data-i18n="bookSubmit">ჯავშნის დადასტურება</button>
+      </div>
+      <div class="booking-success" id="booking-msg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- History Modal -->
+<div class="overlay" id="overlay" onclick="closeModals()"></div>
+<div class="modal" id="history-modal">
+  <button class="modal-close" onclick="closeModals()">✕</button>
+  <span class="region-badge" id="m-region"></span>
+  <h3 id="m-title" style="font-size:24px; margin-bottom:12px;"></h3>
+  <p id="m-history" style="font-size:15px; color:var(--muted); margin-bottom:18px;"></p>
+  <div style="background:var(--bg); padding:14px; border-radius:12px; font-size:13.5px;">
+    <strong data-i18n="mIngLabel">მთავარი ინგრედიენტები:</strong>
+    <span id="m-ingredients" style="color:var(--muted);"></span>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div class="drawer" id="cart-drawer">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h3 data-i18n="cartTitle">თქვენი შეკვეთა</h3>
+    <button class="modal-close" style="position:static;" onclick="closeModals()">✕</button>
+  </div>
+
+  <div class="cart-items" id="cart-items"></div>
+
+  <div style="border-top:1px solid var(--border); padding-top:16px;">
+    <div style="margin-bottom:12px;">
+      <select id="delivery-type" style="width:100%;">
+        <option value="delivery" data-i18n="optDelivery">ადგილზე მიტანა (თბილისი)</option>
+        <option value="pickup" data-i18n="optPickup">რესტორნიდან გატანა</option>
+      </select>
+    </div>
+    <div style="display:flex; justify-content:space-between; font-weight:700; font-size:18px; margin-bottom:14px;">
+      <span data-i18n="totalLbl">ჯამი:</span>
+      <span id="cart-total">0.00 ₾</span>
+    </div>
+    <button class="btn-primary" style="width:100%;" onclick="checkoutOrder()" data-i18n="orderBtn">შეკვეთის გაფორმება</button>
+    <p id="order-feedback" style="font-size:13px; color:#215932; margin-top:10px; text-align:center;"></p>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 სუფრა • SUPRA — ქართული გასტრონომიული კულტურა და რესტორანი. ყველა უფლება დაცულია.</p>
+</footer>
+
+<script>
+  let currentLang = 'ka';
+  let currentFilter = 'all';
+  let cart = [];
+
+  const i18n = {
+    ka: {
+      brandName: 'სუფრა • SUPRA',
+      brandSub: 'ქართული გასტრონომიული კულტურა',
+      navRegions: 'რეგიონები და ისტორია',
+      navMenu: 'მენიუ და შეკვეთა',
+      navBooking: 'მაგიდის დაჯავშნა',
+      cartBtn: 'კალათა',
+      heroTag: 'ავთენტური რეცეპტები • ისტორია • რესტორანი',
+      heroTitle: 'ქართული სუფრის კულტურა — კახეთიდან სამეგრელომდე',
+      heroDesc: 'აღმოაჩინე ქართული კერძების საუკუნოვანი ისტორია, რეგიონული საიდუმლოებები, შეუკვეთე ავთენტური კერძები ადგილზე მიტანით ან დაჯავშნე მაგიდა ჩვენს მარანში.',
+      heroMenuBtn: 'მენიუს ნახვა და შეკვეთა',
+      heroHistBtn: 'რეგიონული ისტორია',
+      regSub: 'გასტრონომიული გიდი',
+      regTitle: 'რეგიონული სამზარეულოს წარმომავლობა',
+      regDesc: 'საქართველოს თითოეული კუთხე უნიკალური კლიმატითა და კულინარიული ტრადიციებით გამოირჩევა.',
+      menuSub: 'რესტორნის მენიუ',
+      menuTitle: 'ავთენტური კერძები, ისტორია და ფასები',
+      menuDesc: 'აირჩიე სასურველი კერძი შეკვეთისთვის ან დააჭირე „ისტორიას“ მისი წარმომავლობის გასაცნობად.',
+      fAll: 'ყველა კერძი',
+      fKakheti: 'კახური',
+      fSamegrelo: 'მეგრული',
+      fImereti: 'იმერული',
+      histBtn: '📜 ისტორია',
+      addBtn: '+ შეკვეთა',
+      bookSub: 'სტუმართმოყვარეობა',
+      bookTitle: 'დაჯავშნე მაგიდა სუფრაზე',
+      bookDesc: 'გვეწვიეთ ოჯახთან ან მეგობრებთან ერთად. აირჩიეთ სასურველი დარბაზი და დრო, ჩვენ კი ავთენტური ქართული გარემოთი დაგხვდებით.',
+      perk1: '🍷 კახური ქვევრის ღვინის დეგუსტაცია',
+      perk2: '🔥 ცოცხალი თონე და ღია სამზარეულო',
+      perk3: '🌿 ღია ტერასა და ტრადიციული მარანი',
+      lblName: 'სახელი და გვარი',
+      lblPhone: 'ტელეფონის ნომერი',
+      lblDate: 'თარიღი',
+      lblTime: 'დრო',
+      lblGuests: 'სტუმრების რაოდენობა',
+      lblZone: 'სივრცე',
+      zoneMain: 'მთავარი დარბაზი',
+      zoneMarani: 'კახური ქვევრის მარანი',
+      zoneTerrace: 'ტერასა',
+      bookSubmit: 'ჯავშნის დადასტურება',
+      mIngLabel: 'მთავარი ინგრედიენტები: ',
+      cartTitle: 'თქვენი შეკვეთა',
+      optDelivery: 'ადგილზე მიტანა (თბილისი)',
+      optPickup: 'რესტორნიდან გატანა',
+      totalLbl: 'ჯამი:',
+      orderBtn: 'შეკვეთის გაფორმება',
+      emptyCart: 'კალათა ცარიელია',
+      orderSent: '✅ შეკვეთა მიღებულია! ოპერატორი მალე დაგიკავშირდებათ.'
+    },
+    en: {
+      brandName: 'SUPRA • სუფრა',
+      brandSub: 'Georgian Culinary Heritage',
+      navRegions: 'Regions & History',
+      navMenu: 'Menu & Order',
+      navBooking: 'Book a Table',
+      cartBtn: 'Cart',
+      heroTag: 'AUTHENTIC RECIPES • HISTORY • RESTAURANT',
+      heroTitle: 'Georgian Supra Culture — From Kakheti to Samegrelo',
+      heroDesc: 'Explore centuries-old culinary history, regional traditions, order authentic dishes for delivery, or reserve a table in our traditional wine cellar.',
+      heroMenuBtn: 'Explore Menu & Order',
+      heroHistBtn: 'Regional History',
+      regSub: 'GASTRONOMIC GUIDE',
+      regTitle: 'Origins of Regional Cuisines',
+      regDesc: 'Every corner of Georgia is shaped by its distinct climate, terroir, and centuries-old culinary traditions.',
+      menuSub: 'RESTAURANT MENU',
+      menuTitle: 'Authentic Dishes, History & Prices',
+      menuDesc: 'Add dishes to your order or click "History" to discover the cultural story behind each recipe.',
+      fAll: 'All Dishes',
+      fKakheti: 'Kakhetian',
+      fSamegrelo: 'Megrelian',
+      fImereti: 'Imeretian',
+      histBtn: '📜 History',
+      addBtn: '+ Order',
+      bookSub: 'HOSPITALITY',
+      bookTitle: 'Reserve Your Table at Supra',
+      bookDesc: 'Join us with family or friends. Choose your preferred dining space and time for an unforgettable Georgian feast.',
+      perk1: '🍷 Kakhetian Qvevri Wine Tasting',
+      perk2: '🔥 Live Tone Clay Oven & Open Kitchen',
+      perk3: '🌿 Open Terrace & Traditional Wine Cellar',
+      lblName: 'Full Name',
+      lblPhone: 'Phone Number',
+      lblDate: 'Date',
+      lblTime: 'Time',
+      lblGuests: 'Number of Guests',
+      lblZone: 'Dining Area',
+      zoneMain: 'Main Dining Hall',
+      zoneMarani: 'Kakhetian Qvevri Cellar',
+      zoneTerrace: 'Garden Terrace',
+      bookSubmit: 'Confirm Reservation',
+      mIngLabel: 'Key Ingredients: ',
+      cartTitle: 'Your Order',
+      optDelivery: 'Home Delivery (Tbilisi)',
+      optPickup: 'Restaurant Pickup',
+      totalLbl: 'Total:',
+      orderBtn: 'Place Order',
+      emptyCart: 'Your cart is empty',
+      orderSent: '✅ Order placed! Our team will contact you shortly.'
+    }
+  };
+
+  const regionsData = [
+    {
+      badge: { ka: 'აღმოსავლეთ საქართველო', en: 'Eastern Georgia' },
+      title: { ka: 'კახური სამზარეულო', en: 'Kakhetian Cuisine' },
+      desc: {
+        ka: 'მევენახეობისა და მეღვინეობის სამშობლო. კახური სუფრა გამოირჩევა ცეცხლზე მომზადებული ხორციანი კერძებით, წალამზე შემწვარი მწვადით, ხაშლამით, ჩაქაფულითა და თონის შოთის პურით.',
+        en: 'The cradle of winemaking. Kakhetian cuisine centers around open-fire meats, vine-shoot grilled Mtsvadi, boiled beef Khashlama, aromatic Chakapuli, and clay-oven Shoti bread.'
+      },
+      highlights: { ka: 'სიმბოლოები: მწვადი წალამზე, ჩაქაფული, დედას პური', en: 'Signatures: Vine-shoot Mtsvadi, Chakapuli, Dedas Puri' }
+    },
+    {
+      badge: { ka: 'დასავლეთ საქართველო', en: 'Western Georgia' },
+      title: { ka: 'მეგრული სამზარეულო', en: 'Megrelian Cuisine' },
+      desc: {
+        ka: 'სანელებლებისა და ნიგვზიანი სოუსების ხელოვნება. აბრეშუმის გზის სიახლოვემ სამეგრელოს მდიდარი სანელებლები შემატა — აჯიკა, სულგუნი, ელარჯი, ღომი და მეგრული ხარჩო.',
+        en: 'The art of spices and rich walnut sauces. Historical trade routes enriched Samegrelo with bold flavors—Adjika, smoked Sulguni, stretchy Elarji, Ghomi, and walnut Kharcho.'
+      },
+      highlights: { ka: 'სიმბოლოები: ელარჯი, მეგრული ხარჩო, კუპატი', en: 'Signatures: Elarji, Megrelian Kharcho, Kupati' }
+    },
+    {
+      badge: { ka: 'დასავლეთ საქართველო', en: 'Western Georgia' },
+      title: { ka: 'იმერული სამზარეულო', en: 'Imeretian Cuisine' },
+      desc: {
+        ka: 'სიმსუბუქე, მწვანილის სიუხვე და კეცის კულტურა. იმერული სუფრა ცნობილია ნაზი იმერული ხაჭაპურით, სხვადასხვა სახეობის ფხალეულით, მჭადითა და კეცზე შემწვარი წიწილით.',
+        en: 'Freshness, abundant herbs, and clay Ketsi baking. Imeretian tables shine with delicate Imeruli Khachapuri, colorful walnut Pkhali, cornbread Mchadi, and Ketsi-roasted chicken.'
+      },
+      highlights: { ka: 'სიმბოლოები: იმერული ხაჭაპური, ფხალეული, კეცის წიწილა', en: 'Signatures: Imeruli Khachapuri, Pkhali, Ketsi Chicken' }
+    }
+  ];
+
+  const dishes = [
+    {
+      id: 1,
+      region: 'kakheti',
+      regionLabel: { ka: 'კახური', en: 'Kakhetian' },
+      name: { ka: 'მწვადი კახურად წალამზე', en: 'Kakhetian Mtsvadi on Vine Shoots' },
+      price: 26.00,
+      img: 'https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80',
+      desc: {
+        ka: 'ახალი ღორის სამწვადე ნაჭრები, შემწვარი გამხმარი ვაზის წალამზე, ხახვითა და ბროწეულით.',
+        en: 'Prime pork cuts grilled over dried grapevine shoots, served with thinly sliced onions and pomegranate.'
+      },
+      history: {
+        ka: 'კახეთში რთვლისა და გასხვლის შემდეგ დარჩენილ ვაზის ლერწამს (წალამს) საუკუნეების განმავლობაში იყენებდნენ ნაკვერჩხლისთვის. წალამი ხორცს განსაკუთრებულ არომატს სძენს, რის გამოც კახურ მწვადს წინასწარ არასდროს ამარინადებენ.',
+        en: 'In Kakheti, pruned grapevines (Tsalami) have been burned for centuries to create aromatic embers. Because grapevine smoke infuses the meat naturally, authentic Kakhetian Mtsvadi is never marinated beforehand.'
+      },
+      ingredients: { ka: 'ღორის ხორცი, ვაზის წალამი, წითელი ხახვი, ბროწეული, მარილი', en: 'Pork loin, grapevine shoots, red onion, pomegranate, sea salt' }
+    },
+    {
+      id: 2,
+      region: 'kakheti',
+      regionLabel: { ka: 'კახური', en: 'Kakhetian' },
+      name: { ka: 'ჩაქაფული ტარხუნით', en: 'Chakapuli with Fresh Tarragon' },
+      price: 24.50,
+      img: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80',
+      desc: {
+        ka: 'ნორჩი ბატკნის ხორცი მოშუშული თეთრ კახურ ღვინოში, ახალ ტარხუნასა და მწვანე ტყემალთან ერთად.',
+        en: 'Tender spring lamb slow-stewed in dry Kakhetian white wine, fresh tarragon, and sour green plums.'
+      },
+      history: {
+        ka: 'ჩაქაფული გაზაფხულის დღესასწაულების, განსაკუთრებით გიორგობისა და აღდგომის მთავარი კერძია. სახელწოდება „ქაფის მოხდიდან“ მომდინარეობს და ასახავს გაზაფხულის პირველი მწვანილისა და ახალგაზრდა ღვინის შერწყმას.',
+        en: 'Chakapuli is the quintessential spring feast dish in Eastern Georgia, traditionally cooked for Easter and St. George’s Day, celebrating the arrival of fresh tarragon and green tkemali plums.'
+      },
+      ingredients: { ka: 'ბატკნის ხორცი, ტარხუნა, მწვანე ტყემალი, თეთრი ღვინო, ქინძი', en: 'Spring lamb, tarragon, green tkemali plums, white wine, cilantro' }
+    },
+    {
+      id: 3,
+      region: 'samegrelo',
+      regionLabel: { ka: 'მეგრული', en: 'Megrelian' },
+      name: { ka: 'ელარჯი და მეგრული ხარჩო', en: 'Elarji with Megrelian Walnut Kharcho' },
+      price: 28.00,
+      img: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80',
+      desc: {
+        ka: 'სიმინდის ღერღილში ჩაზელილი ცხელი სულგუნი, მირთმეული ნიგვზიან, სანელებლებიან ხორცის ხარჩოსთან ერთად.',
+        en: 'Creamy cornmeal porridge enriched with stretchy Sulguni cheese, paired with spiced walnut beef stew.'
+      },
+      history: {
+        ka: 'ელარჯი სამეგრელოში საპატიო სტუმრის დახვედრის სიმბოლოა. ისტორიულად მას სპეციალურ სპილენძის ქვაბში ხის ჩოგნით ზელდნენ, სანამ ყველი და ღერღილი ერთიან, წელვად მასად არ იქცეოდა.',
+        en: 'Elarji is the ultimate symbol of Megrelian hospitality reserved for honored guests, traditionally stirred with a wooden paddle until local Sulguni cheese melts seamlessly into coarse cornmeal.'
+      },
+      ingredients: { ka: 'სიმინდის ღერღილი, სულგუნი, საქონლის ხორცი, ნიგოზი, უცხო სუნელი', en: 'Coarse cornmeal, Sulguni cheese, beef, walnuts, blue fenugreek' }
+    },
+    {
+      id: 4,
+      region: 'samegrelo',
+      regionLabel: { ka: 'მეგრული', en: 'Megrelian' },
+      name: { ka: 'მეგრული ხაჭაპური', en: 'Megrelian Khachapuri' },
+      price: 21.00,
+      img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&q=80',
+      desc: {
+        ka: 'ორმაგი ყველით გამომცხვარი ხაჭაპური — სულგუნის შიგთავსითა და ზემოდან მობრაწული ყველით.',
+        en: 'Double-cheese Khachapuri filled with melted Sulguni and topped with a golden baked cheese crust.'
+      },
+      history: {
+        ka: 'იმერული ხაჭაპურისგან განსხვავებით, სამეგრელოში ხაჭაპურს ზემოდანაც უხვად აყრიან გახეხილ სულგუნს და კვერცხის გულს უსვამენ, რაც რეგიონის მდიდარ მესაქონლეობისა და ყველის წარმოების ტრადიციას უკავშირდება.',
+        en: 'Unlike its Imeretian cousin, Megrelian Khachapuri features extra Sulguni cheese baked right onto the top crust, reflecting Samegrelo’s rich dairy and cheesemaking heritage.'
+      },
+      ingredients: { ka: 'ხორბლის ფქვილი, სულგუნი, იმერული ყველი, კარაქი, კვერცხი', en: 'Wheat flour, Sulguni, Imeretian cheese, butter, egg yolk' }
+    },
+    {
+      id: 5,
+      region: 'imereti',
+      regionLabel: { ka: 'იმერული', en: 'Imeretian' },
+      name: { ka: 'იმერული ხაჭაპური კეცზე', en: 'Clay-Baked Imeruli Khachapuri' },
+      price: 18.50,
+      img: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=800&q=80',
+      desc: {
+        ka: 'თხელ ცომში მოთავსებული ნაზი იმერული ჭყინტი ყველი, გამომცხვარი წითელი თიხის კეცზე.',
+        en: 'Soft, thin dough stuffed with fresh mild Imeretian cheese, baked on a traditional red clay Ketsi pan.'
+      },
+      history: {
+        ka: 'იმერული ხაჭაპური საქართველოს არამატერიალური კულტურული მემკვიდრეობის ძეგლია. წითელი თიხის კეცი სითბოს თანაბრად ანაწილებს და ცომს განსაკუთრებულ სინაზეს უნარჩუნებს.',
+        en: 'Listed as Intangible Cultural Heritage of Georgia, Imeruli Khachapuri relies on the porous red clay Ketsi pan to distribute heat evenly and keep the pastry exceptionally tender.'
+      },
+      ingredients: { ka: 'იმერული ყველი, მაწვნის ცომი, კარაქი, ფქვილი', en: 'Fresh Imeretian cheese, matsoni-yogurt dough, butter, flour' }
+    },
+    {
+      id: 6,
+      region: 'imereti',
+      regionLabel: { ka: 'იმერული', en: 'Imeretian' },
+      name: { ka: 'იმერული ფხალეულის ასორტი', en: 'Imeretian Pkhali Platter' },
+      price: 17.00,
+      img: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=800&q=80',
+      desc: {
+        ka: 'ისპანახის, ჭარხლისა და მწვანე ლობიოს ფხალი გატარებული ნიგვზით, ნივრითა და იმერული ზაფრანით.',
+        en: 'Spinach, beetroot, and green bean pâtés blended with crushed walnuts, garlic, and marigold spices.'
+      },
+      history: {
+        ka: 'იმერეთში ველური და ბაღის მცენარეების შეგროვების უძველესი კულტურა არსებობს. ფხალეული მარხვისა და სადღესასწაულო სუფრის განუყოფელი ნაწილია, სადაც მწვანილი ნიგვზის სოუსით იკვრება.',
+        en: 'Imereti is famous for its foraging and herbal traditions. Pkhali transforms seasonal greens and vegetables into vibrant, nutrient-rich delicacies bound with spiced walnut paste.'
+      },
+      ingredients: { ka: 'ისპანახი, ჭარხალი, ნიგოზი, ყვითელი ყვავილი, ქინძი, ძმარი', en: 'Spinach, beetroot, walnuts, Georgian marigold, cilantro, wine vinegar' }
+    }
+  ];
+
+  function renderRegions() {
+    const container = document.getElementById('regions-container');
+    container.innerHTML = regionsData.map(r => `
+      <div class="region-card">
+        <span class="region-badge">${r.badge[currentLang]}</span>
+        <h3>${r.title[currentLang]}</h3>
+        <p>${r.desc[currentLang]}</p>
+        <div class="region-highlights">${r.highlights[currentLang]}</div>
+      </div>
+    `).join('');
+  }
+
+  function renderMenu() {
+    const container = document.getElementById('menu-container');
+    const filtered = currentFilter === 'all' ? dishes : dishes.filter(d => d.region === currentFilter);
+    container.innerHTML = filtered.map(d => `
+      <div class="dish-card">
+        <div class="dish-img" style="background-image:url('${d.img}')">
+          <span class="dish-region-tag">${d.regionLabel[currentLang]}</span>
+        </div>
+        <div class="dish-body">
+          <div class="dish-header">
+            <h3>${d.name[currentLang]}</h3>
+            <span class="dish-price">${d.price.toFixed(2)} ₾</span>
+          </div>
+          <p class="dish-desc">${d.desc[currentLang]}</p>
+          <div class="dish-actions">
+            <button class="btn-history" onclick="openHistory(${d.id})">${i18n[currentLang].histBtn}</button>
+            <button class="btn-add" onclick="addToCart(${d.id})">${i18n[currentLang].addBtn}</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function setLang(lang) {
+    currentLang = lang;
+    document.getElementById('btn-ka').classList.toggle('active', lang === 'ka');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (i18n[lang][key]) el.textContent = i18n[lang][key];
+    });
+
+    renderRegions();
+    renderMenu();
+    renderCart();
+  }
+
+  function filterMenu(region, btn) {
+    currentFilter = region;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderMenu();
+  }
+
+  function openHistory(id) {
+    const dish = dishes.find(d => d.id === id);
+    document.getElementById('m-region').textContent = dish.regionLabel[currentLang];
+    document.getElementById('m-title').textContent = dish.name[currentLang];
+    document.getElementById('m-history').textContent = dish.history[currentLang];
+    document.getElementById('m-ingredients').textContent = dish.ingredients[currentLang];
+    document.getElementById('overlay').classList.add('open');
+    document.getElementById('history-modal').classList.add('open');
+  }
+
+  function toggleCart() {
+    document.getElementById('overlay').classList.add('open');
+    document.getElementById('cart-drawer').classList.add('open');
+    renderCart();
+  }
+
+  function closeModals() {
+    document.getElementById('overlay').classList.remove('open');
+    document.getElementById('history-modal').classList.remove('open');
+    document.getElementById('cart-drawer').classList.remove('open');
+  }
+
+  function addToCart(id) {
+    const existing = cart.find(item => item.id === id);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ id, qty: 1 });
+    }
+    updateCartBadge();
+    toggleCart();
+  }
+
+  function updateQty(id, delta) {
+    const item = cart.find(i => i.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) {
+      cart = cart.filter(i => i.id !== id);
+    }
+    updateCartBadge();
+    renderCart();
+  }
+
+  function updateCartBadge() {
+    const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+    document.getElementById('cart-count').textContent = totalQty;
+  }
+
+  function renderCart() {
+    const container = document.getElementById('cart-items');
+    if (cart.length === 0) {
+      container.innerHTML = `<p style="color:var(--muted); text-align:center; margin-top:40px;">${i18n[currentLang].emptyCart}</p>`;
+      document.getElementById('cart-total').textContent = '0.00 ₾';
+      return;
+    }
+
+    let total = 0;
+    container.innerHTML = cart.map(item => {
+      const dish = dishes.find(d => d.id === item.id);
+      const sub = dish.price * item.qty;
+      total += sub;
+      return `
+        <div class="cart-item">
+          <div>
+            <strong style="font-size:14px; display:block;">${dish.name[currentLang]}</strong>
+            <span style="font-size:12.5px; color:var(--muted);">${sub.toFixed(2)} ₾</span>
+          </div>
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+            <span style="font-weight:600; font-size:14px;">${item.qty}</span>
+            <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('cart-total').textContent = `${total.toFixed(2)} ₾`;
+  }
+
+  function checkoutOrder() {
+    if (cart.length === 0) return;
+    document.getElementById('order-feedback').textContent = i18n[currentLang].orderSent;
+    cart = [];
+    updateCartBadge();
+    renderCart();
+    setTimeout(() => {
+      document.getElementById('order-feedback').textContent = '';
+    }, 5000);
+  }
+
+  function submitBooking(e) {
+    e.preventDefault();
+    const name = document.getElementById('b-name').value;
+    const date = document.getElementById('b-date').value;
+    const time = document.getElementById('b-time').value;
+    const guests = document.getElementById('b-guests').value;
+    const msgBox = document.getElementById('booking-msg');
+
+    msgBox.style.display = 'block';
+    msgBox.textContent = currentLang === 'ka'
+      ? `✅ მადლობა, ${name}! მაგიდა ${guests} სტუმარზე დაჯავშნილია (${date}, ${time}).`
+      : `✅ Thank you, ${name}! Your table for ${guests} guests is reserved (${date} at ${time}).`;
+    e.target.reset();
+  }
+
+  // Initialize
+  renderRegions();
+  renderMenu();
+</script>
+</body>
+</html>
